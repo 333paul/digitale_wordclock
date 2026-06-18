@@ -1,0 +1,10 @@
+^C:\USERS\PAULH\DOCUMENTS\WORDCLOCK_ONLINE\APP\BUILD\WINDOWS\X64\CMAKEFILES\6E11F8E4C3F4F8910C1B175F867231B6\GENERATE.STAMP.RULE
+setlocal
+"C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe" -SC:/Users/paulh/Documents/Wordclock_Online/app/windows -BC:/Users/paulh/Documents/Wordclock_Online/app/build/windows/x64 --check-stamp-list CMakeFiles/generate.stamp.list --vs-solution-file C:/Users/paulh/Documents/Wordclock_Online/app/build/windows/x64/WordClock.sln
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd
