@@ -1,171 +1,59 @@
-# Digitale WordClock App 
+# Digital WordClock
 
-Digitale WordClock ist eine Anwendung, die  Benutzeroberfläche zur Steuerung der WordClock. Sie kommuniziert über HTTP/REST mit der ESP32-S3-Firmware und bietet eine moderne, plattformübergreifende Steuerungsmöglichkeit für Android, Windows und Web.
+Eine moderne, digitale Wortuhr als plattformübergreifende Flutter-Anwendung für Web, Android, iOS, Windows, macOS und Linux. Die Uhr zeigt die aktuelle Uhrzeit in deutschen Worten an und lässt sich optional mit einer physischen LED-WordClock (ESP-Mikrocontroller) verbinden.
 
-## 📱 Übersicht
+🔗 **Live-Demo im Browser:** [https://333paul.github.io/digitale_wordclock/](https://333paul.github.io/digitale_wordclock/)
 
-Die App verwaltet alle Aspekte der WordClock-Steuerung:
+---
 
-- **Verbindungsverwaltung**: WLAN-Zugangsdaten konfigurieren, Verbindungsaufbau und Discovery
-- **Visualisierung**: Helligkeit und RGB-Farben anpassen
-- **Automatisierung**: Nachtmodus mit automatischen Ein-/Ausschaltzeiten
-- **Zeitfunktionen**: Wecker und Timer konfigurieren
-- **Offline-Betrieb**: Lokale Zeitführung ohne ESP-Zeitquelle
-- **Benachrichtigungen**: Android NotificationListener-Integration
+## ✨ Funktionen
 
-## 🧩 Features im Detail
+* **Deutsche Wortuhr-Logik:** Zeigt die Uhrzeit in ausgeschriebenen Worten an (z. B. *„ES IST VIERTEL NACH FÜNF“*) inklusive der vier Minutenpunkte in den Ecken.
+* **Individuelle Farb-Themes:** Verschiedene Farbprofile (Weiß, Gold/Warmweiß, Violett, Blau, Türkis) passend zur Umgebung.
+* **ESP-Hardware-Anbindung:** Kommuniziert über HTTP im lokalen Netzwerk direkt mit einer ESP-gesteuerten Wortuhr.
+* **Benachrichtigungs-Indikator (Android):** Erkennt über einen nativen `NotificationListenerService`, ob ungelesene Benachrichtigungen auf dem Smartphone vorliegen, und gibt dies an die Uhr weiter.
+* **Plattformübergreifend & Responsive:** Läuft flüssig im Browser, auf dem Desktop (Windows/macOS/Linux) sowie auf Smartphones.
 
-### Verbindungsaufbau
+---
 
-Die App versucht, die WordClock über mehrere Discovery-Kandidaten zu finden:
+## 📸 Screenshots
 
-- `http://192.168.10.2` (AP-Modus)
-- `http://wordclock.local` (mDNS)
-- `http://www.wordclock.local` (mDNS-Alternative)
+| Klassisch (Weiß) | Gold / Warmweiß | Violett |
+| :---: | :---: | :---: |
+| ![WordClock Weiß](docs/screenshots/screenshot_0.png) | ![WordClock Gold](docs/screenshots/screenshot_2.png) | ![WordClock Violett](docs/screenshots/screenshot_3.png) |
 
-Die Base-URL wird gecacht und bei Verbindungsproblemen mit Retry/Backoff neu ermittelt.
+| Blau | Türkis (Hochformat) |
+| :---: | :---: |
+| ![WordClock Blau](docs/screenshots/screenshot_4.png) | ![WordClock Türkis](docs/screenshots/screenshot_5.png) |
 
-### Visualisierung
+---
 
-- **Helligkeit**: Globale Helligkeit der LED-Matrix (0-255)
-- **Farben**: RGB-Farbwerte für die Anzeige
-- Echtzeit-Updates über die API
+## 🚀 Installation & Lokale Entwicklung
 
-### Nachtmodus
+### Voraussetzungen
+* [Flutter SDK](https://flutter.dev)
+* Optional: Android Studio / Xcode / Visual Studio (je nach gewünschter Zielplattform)
 
-Automatisches Ein- und Ausschalten der WordClock basierend auf konfigurierten Zeitfenstern:
-
-- **Ausschaltzeit**: Stunde und Minute für das Abschalten
-- **Einschaltzeit**: Stunde und Minute für das Einschalten
-- Aktivierung/Deaktivierung über UI
-
-### Wecker
-
-- **Konfiguration**: Stunde und Minute einstellen
-- **Aktivierung**: Wecker ein- und ausschalten
-- **Reset**: Wecker zurücksetzen (nur durch Nutzeraktion)
-- Visuelle Rückmeldung in der UI
-
-### Timer
-
-- **Konfiguration**: Stunden, Minuten und Sekunden einstellen
-- **Steuerung**: Starten, Abbrechen und Zurücksetzen
-- **Reset**: Timer zurücksetzen (nur durch Nutzeraktion)
-- Echtzeit-Countdown-Anzeige
-
-### Offline-Modus
-
-- **Lokale Zeit**: Uhrzeit ohne ESP-Zeitquelle betreiben
-- **Manuelle Eingabe**: Stunde, Minute und Sekunde setzen
-- **Fallback**: Nutzung bei Verbindungsproblemen
-
-### Benachrichtigungen (Android)
-
-- **NotificationListener**: Integration mit Android-Benachrichtigungssystem
-- **Anzeige**: Visuelle Darstellung von Benachrichtigungen auf der WordClock
-- **Plattformabhängig**: Nur auf Android verfügbar
-
-## 📂 Projektstruktur
-
-```text
-lib/
-├── main.dart                     # App-Start, globaler Zustand, Karten-Integration
-├── cards/
-│   ├── card_connections.dart     # Verbindungskonfiguration und Discovery
-│   ├── card_visualisation.dart   # Helligkeit und Farben
-│   ├── card_automation.dart      # Nachtmodus
-│   ├── card_alarm.dart           # Wecker-Konfiguration
-│   ├── card_timer.dart           # Timer-Konfiguration
-│   ├── card_offline_mode.dart    # Offline-Modus
-│   └── card_notification.dart    # Benachrichtigungen (Android)
-├── services/
-│   └── esp_api.dart              # HTTP-Kommunikation + Discovery
-└── ...
-esp/
-└── wordclock_web.html            # Web-UI für ESP (separat)
-```
-
-## ⚙️ Voraussetzungen
-
-- Flutter SDK (passend zu `sdk: ^3.7.2`)
-- Android Studio / Android SDK (für Android-Builds)
-- Windows Build Tools + Visual Studio (für Windows-EXE)
-- Optional: Chrome/Edge für Web-Tests
-
-## 🚀 Lokale Entwicklung
+### Projekt lokal ausführen
 
 ```bash
-flutter clean
+# 1. Repository klonen
+git clone https://github.com
+
+# 2. In das Flutter-App-Verzeichnis wechseln
+cd digitale_wordclock/app
+
+# 3. Abhängigkeiten installieren
 flutter pub get
+
+# 4. App starten (z. B. Chrome, Windows oder Android)
 flutter run
 ```
 
-## 🏗️ Builds
+---
 
-### Android APK (Release)
+## 📂 Projektstruktur
 
-```bash
-flutter build apk --release
-```
-
-Output: `build/app/outputs/flutter-apk/app-release.apk`
-
-### Web (Release)
-
-```bash
-flutter build web --release
-```
-
-Output: `build/web/`
-
-### Windows EXE (Release)
-
-```bash
-flutter build windows --release
-```
-
-Output: `build/windows/x64/runner/Release/`
-
-## 🔌 ESP-Kommunikation
-
-Die App nutzt HTTP-Requests über `lib/services/esp_api.dart`.
-
-### API-Endpunkte
-
-- `GET /api/ping` - Erreichbarkeitstest
-- `GET /api/parameters` - Aktuelle Parameter laden
-- `POST /api/parameters` - Parameter aktualisieren
-- `OPTIONS /api/parameters` - CORS Preflight
-
-### Discovery-Strategie
-
-Die App probiert mehrere Kandidaten in folgender Reihenfolge:
-1. Gespeicherte Base-URL (falls vorhanden)
-2. `http://wordclock.local`
-3. `http://www.wordclock.local`
-4. `http://192.168.10.2` (AP-Fallback)
-
-## 🧠 Wichtige Logik-Hinweise
-
-- **Wecker/Timer**: Bei automatisch erreichtem Ziel wird die UI auf "fertig" gesetzt
-- **Reset-POSTs**: Sollen nur durch Nutzeraktion (Button) ausgelöst werden, nicht automatisch beim Erreichen/Ablauf
-- **Connection-Caching**: Die Base-URL wird für Performance gecacht
-- **Retry-Mechanismus**: Bei Verbindungsproblemen wird mit Backoff neu versucht
-
-## 🧪 Qualitätssicherung
-
-```bash
-flutter analyze
-flutter test
-```
-
-## 🌐 Web-Demo
-
-Eine Web-Demo der UI ist verfügbar unter:
-https://333paul.github.io/enwicklungsprojekt_wordclock/
-
-Hinweis: In dieser Demo ist die Kommunikation mit der WordClock deaktiviert.
-
-## 📄 Lizenz
-
-Derzeit keine eigene Lizenzdatei hinterlegt.
+* `app/lib/main.dart` – Gesamte UI-Logik, Wortuhr-Berechnung und HTTP-Schnittstelle zum ESP.
+* `app/android/app/src/main/kotlin/com/example/mywordclock/` – Native Android-Integration (`MainActivity.kt` & `NotifListenerService.kt`) für den Zugriff auf Benachrichtigungen.
+* `docs/screenshots/` – Bildmaterial für die Dokumentation.
